@@ -1,0 +1,340 @@
+/* Main layout */
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background-color: #19191f;
+  border-radius: 12px;
+  padding: 24px 16px;
+}
+
+.logo {
+  color: #b49aff;
+  font-size: 24px;
+  margin-bottom: 35px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navigation a {
+  padding: 14px;
+  border-radius: 8px;
+  color: #b3b3b3;
+  font-size: 16px;
+}
+
+.navigation a:hover {
+  background-color: #292930;
+  color: white;
+}
+
+.navigation a.active {
+  background-color: #34284a;
+  color: #c4b5fd;
+}
+
+/* Main content */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background-color: #19191f;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.page h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.page p {
+  color: #b3b3b3;
+  line-height: 1.5;
+}
+
+/* Home page */
+
+.welcome {
+  background: linear-gradient(120deg, #503875, #252030);
+  border-radius: 12px;
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+.section {
+  margin-top: 30px;
+}
+
+.section h2 {
+  margin-bottom: 15px;
+}
+
+/* Search page */
+
+.search-input {
+  width: 100%;
+  max-width: 450px;
+  padding: 15px 20px;
+  margin-top: 25px;
+  border: 1px solid #444;
+  border-radius: 25px;
+  background-color: #292930;
+  color: white;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #b49aff;
+}
+
+/* Music cards */
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 220px));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.music-card {
+  display: block;
+  background-color: #24242c;
+  padding: 16px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+
+.music-card:hover {
+  background-color: #34343e;
+}
+
+.music-card h3 {
+  margin: 15px 0 6px;
+  font-size: 17px;
+  color: white;
+}
+
+.music-card p {
+  font-size: 14px;
+  color: #b3b3b3;
+}
+
+/* Artist and album covers */
+
+.artist-cover,
+.album-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: bold;
+  color: white;
+}
+
+.artist-cover {
+  border-radius: 50%;
+}
+
+.album-cover {
+  border-radius: 8px;
+}
+
+/* Artist and album details */
+
+.back-link {
+  display: inline-block;
+  color: #b49aff;
+  margin-bottom: 20px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.details-banner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.details-banner .details-cover {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  background-color: #ffffff20;
+}
+
+.details-banner h1 {
+  font-size: 44px;
+  margin: 10px 0;
+}
+
+.details-banner p {
+  color: #dddddd;
+}
+
+.details-banner a {
+  color: white;
+  font-weight: bold;
+}
+
+.details-banner a:hover {
+  text-decoration: underline;
+}
+
+.details-title {
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* Track list */
+
+.track-list {
+  margin-bottom: 30px;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-bottom: 1px solid #303038;
+  border-radius: 5px;
+}
+
+.track-row:hover {
+  background-color: #292930;
+}
+
+.track-row span:first-child,
+.track-row span:last-child {
+  color: #b3b3b3;
+}
+
+.track-row span:last-child {
+  text-align: right;
+}
+
+.track-heading {
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+/* Music player */
+
+.player {
+  height: 90px;
+  flex-shrink: 0;
+  background-color: #19191f;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  gap: 20px;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-cover {
+  width: 55px;
+  height: 55px;
+  border-radius: 6px;
+  background-color: #34343e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.player small {
+  color: #b3b3b3;
+}
+
+.player-center {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.player-buttons button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+}
+
+.player-buttons .play-button {
+  background-color: #b49aff;
+  color: #101014;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.progress input {
+  flex: 1;
+  min-width: 0;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume input {
+  width: 90px;
+}
+
+input[type="range"] {
+  accent-color: #b49aff;
+}
