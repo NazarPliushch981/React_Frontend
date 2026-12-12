@@ -2,6 +2,7 @@ import { useState } from "react";
 import { usePlayer } from "../context/PlayerContext";
 
 function Player() {
+  // состояние плеера общее для страниц с треками
   const {
     currentTrack,
     isPlaying,

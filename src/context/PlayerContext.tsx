@@ -19,6 +19,7 @@ type PlayerContextValue = {
   nextTrack: () => void;
 };
 
+// объединяем каталог в один порядок для перехода между треками
 const catalogTracks: CatalogTrack[] = albums.flatMap((album) => {
   const artistName =
     artists.find((artist) => artist.id === album.artistId)?.name ??
@@ -60,6 +61,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setIsPlaying(true);
   };
 
+  // переключаем треки по кругу на границах каталога
   const moveTrack = (direction: -1 | 1) => {
     if (currentTrackIndex === null || catalogTracks.length === 0) {
       return;

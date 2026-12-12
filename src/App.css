@@ -221,6 +221,7 @@
   margin-bottom: 30px;
 }
 
+/* раскладка строки оставляет место для кнопки плейлиста */
 .track-row {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 80px auto;
@@ -272,6 +273,7 @@
   font-size: 14px;
 }
 
+/* поля и кнопки управления плейлистами */
 .playlist-form {
   display: flex;
   flex-wrap: wrap;

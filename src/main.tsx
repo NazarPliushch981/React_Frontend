@@ -6,6 +6,7 @@ import { PlayerProvider } from "./context/PlayerContext";
 import { PlaylistProvider } from "./context/PlaylistContext";
 import "./index.css";
 
+// провайдеры дают общим состояниям доступ на всех страницах
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

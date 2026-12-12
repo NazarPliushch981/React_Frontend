@@ -7,6 +7,7 @@ function Search() {
   const [query, setQuery] = useState("");
   const searchTerm = query.trim().toLowerCase();
 
+  // ищем по именам, жанрам, названиям и годам
   const matchingArtists = searchTerm
     ? artists.filter((artist) =>
         `${artist.name} ${artist.genre}`.toLowerCase().includes(searchTerm)

@@ -17,6 +17,7 @@ function AlbumDetails() {
     (artist) => artist.id === album.artistId
   );
 
+  // строки треков подключены к демо-плееру и активному плейлисту
   return (
     <div className="page">
       <Link to="/albums" className="back-link">

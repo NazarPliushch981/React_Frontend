@@ -17,6 +17,7 @@ function Playlists() {
   const [renameValue, setRenameValue] = useState(activePlaylist?.name ?? "");
   const [formError, setFormError] = useState<string | null>(null);
 
+  // показываем только треки выбранного плейлиста
   const playlistTracks = activePlaylist
     ? albums.flatMap((album) =>
         album.tracks.flatMap((track, trackIndex) =>
@@ -27,6 +28,7 @@ function Playlists() {
       )
     : [];
 
+  // после создания сразу выбираем новый плейлист
   const handleCreate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -42,6 +44,7 @@ function Playlists() {
     }
   };
 
+  // меняем имя активного плейлиста
   const handleRename = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -59,6 +62,7 @@ function Playlists() {
     }
   };
 
+  // синхронизируем поле переименования с выбранным плейлистом
   const handlePlaylistChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const nextPlaylistId = event.target.value;
     const selectedPlaylist = playlists.find(

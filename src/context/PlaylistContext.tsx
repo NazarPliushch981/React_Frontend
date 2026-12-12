@@ -33,10 +33,12 @@ const STORAGE_KEY = "nextspoteeq-playlists";
 
 const PlaylistContext = createContext<PlaylistContextValue | null>(null);
 
+// один и тот же ключ помогает найти трек в каталоге и плейлисте
 export function getTrackId(albumId: number, trackIndex: number) {
   return `${albumId}:${trackIndex}`;
 }
 
+// проверяем сохранённые данные до того, как использовать их в интерфейсе
 function isStoredPlaylist(value: unknown): value is Playlist {
   if (typeof value !== "object" || value === null) {
     return false;
@@ -60,6 +62,7 @@ function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
 }
 
+// загружаем плейлисты из браузера при запуске приложения
 function loadPlaylistState(): PlaylistState {
   try {
     const storedPlaylists = window.localStorage.getItem(STORAGE_KEY);
@@ -90,6 +93,7 @@ export function PlaylistProvider({ children }: { children: ReactNode }) {
     () => state.playlists[0]?.id ?? ""
   );
 
+  // сохраняем изменения, только если чтение исходных данных прошло успешно
   useEffect(() => {
     if (!state.writable) {
       return;
@@ -114,6 +118,7 @@ export function PlaylistProvider({ children }: { children: ReactNode }) {
   const activePlaylist =
     state.playlists.find((playlist) => playlist.id === activePlaylistId) ?? null;
 
+  // новый плейлист сразу становится активным
   const createPlaylist = (name: string) => {
     const trimmedName = name.trim();
 
@@ -137,6 +142,7 @@ export function PlaylistProvider({ children }: { children: ReactNode }) {
     return playlist;
   };
 
+  // переименование оставляет список треков без изменений
   const renamePlaylist = (id: string, name: string) => {
     const trimmedName = name.trim();
 
@@ -157,6 +163,7 @@ export function PlaylistProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  // выбираем только существующий плейлист
   const selectPlaylist = (id: string) => {
     if (!state.playlists.some((playlist) => playlist.id === id)) {
       throw new Error("Select an existing playlist.");
@@ -165,6 +172,7 @@ export function PlaylistProvider({ children }: { children: ReactNode }) {
     setActivePlaylistId(id);
   };
 
+  // переключаем наличие трека в активном плейлисте
   const toggleTrack = (trackId: string) => {
     if (!activePlaylist) {
       throw new Error("Choose a playlist before changing its tracks.");

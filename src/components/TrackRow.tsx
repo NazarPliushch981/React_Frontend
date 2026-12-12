@@ -21,6 +21,7 @@ function TrackRow({
   const trackId = getTrackId(albumId, trackIndex);
   const isAdded = activePlaylist?.trackIds.includes(trackId) ?? false;
 
+  // выбор трека включает демо-плеер, отдельная кнопка меняет плейлист
   return (
     <div className="track-row">
       <button
