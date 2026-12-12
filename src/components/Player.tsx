@@ -9,9 +9,12 @@ function Player() {
     togglePlayback,
     nextTrack,
   } = usePlayer();
-  // пока аудио не подключено, громкость сохраняется только для интерфейса
+  // громкость хранится только в интерфейсе, пока не подключено аудио
   const [volume, setVolume] = useState(50);
+  // на нуле показываем значок выключенного звука
+  const volumeIcon = volume === 0 ? "🔇" : "🔊";
 
+  // громкость можно менять и тогда, когда песня не выбрана
   return (
     <footer className="player">
       <div className="track-info">
@@ -62,7 +65,7 @@ function Player() {
       </div>
 
       <div className="volume">
-        <span>{volume === 0 ? "🔇" : "🔊"}</span>
+        <span>{volumeIcon}</span>
         <input
           type="range"
           min={0}
