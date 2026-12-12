@@ -223,7 +223,7 @@
 
 .track-row {
   display: grid;
-  grid-template-columns: 40px 1fr 80px;
+  grid-template-columns: 40px minmax(0, 1fr) 80px auto;
   align-items: center;
   gap: 15px;
   padding: 15px;
@@ -231,12 +231,27 @@
   border-radius: 5px;
 }
 
-.track-row-button {
+.track-row-main {
+  display: grid;
+  grid-column: 1 / 4;
+  grid-template-columns: 40px minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: 15px;
   width: 100%;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
   text-align: left;
+}
+
+.track-playlist-button {
+  padding: 7px 10px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background-color: #292930;
+  color: #c4b5fd;
+  font-size: 14px;
 }
 
 .track-row:hover {
@@ -255,6 +270,37 @@
 .track-heading {
   color: #b3b3b3;
   font-size: 14px;
+}
+
+.playlist-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.playlist-form .search-input {
+  margin-top: 0;
+}
+
+.playlist-label {
+  display: block;
+  margin-top: 20px;
+  color: #b3b3b3;
+}
+
+.playlist-select {
+  margin-top: 8px;
+}
+
+.playlist-action-button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #b49aff;
+  color: #101014;
+  font-weight: bold;
 }
 
 /* Music player */

@@ -1,4 +1,5 @@
 import { usePlayer } from "../context/PlayerContext";
+import { getTrackId, usePlaylists } from "../context/PlaylistContext";
 
 type TrackRowProps = {
   albumId: number;
@@ -16,18 +17,43 @@ function TrackRow({
   duration,
 }: TrackRowProps) {
   const { playTrack } = usePlayer();
+  const { activePlaylist, toggleTrack } = usePlaylists();
+  const trackId = getTrackId(albumId, trackIndex);
+  const isAdded = activePlaylist?.trackIds.includes(trackId) ?? false;
 
   return (
-    <button
-      type="button"
-      className="track-row track-row-button"
-      aria-label={`Select ${title}`}
-      onClick={() => playTrack(albumId, trackIndex)}
-    >
-      <span>{marker}</span>
-      <span>{title}</span>
-      <span>{duration}</span>
-    </button>
+    <div className="track-row">
+      <button
+        type="button"
+        className="track-row-main"
+        aria-label={`Select ${title}`}
+        onClick={() => playTrack(albumId, trackIndex)}
+      >
+        <span>{marker}</span>
+        <span>{title}</span>
+        <span>{duration}</span>
+      </button>
+      <button
+        type="button"
+        className="track-playlist-button"
+        aria-label={
+          activePlaylist
+            ? `${isAdded ? "Remove" : "Add"} ${title} ${
+                isAdded ? "from" : "to"
+              } ${activePlaylist.name}`
+            : "Create or select a playlist before adding tracks"
+        }
+        title={
+          activePlaylist
+            ? `${isAdded ? "Remove from" : "Add to"} ${activePlaylist.name}`
+            : "Create or select a playlist first"
+        }
+        disabled={!activePlaylist}
+        onClick={() => toggleTrack(trackId)}
+      >
+        {isAdded ? "Remove" : "Add"}
+      </button>
+    </div>
   );
 }
 

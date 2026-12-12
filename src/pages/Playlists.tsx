@@ -1,8 +1,174 @@
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import TrackRow from "../components/TrackRow";
+import { usePlaylists, getTrackId } from "../context/PlaylistContext";
+import { albums } from "../data/music";
+
 function Playlists() {
+  const {
+    playlists,
+    activePlaylist,
+    activePlaylistId,
+    storageError,
+    createPlaylist,
+    renamePlaylist,
+    selectPlaylist,
+  } = usePlaylists();
+  const [newPlaylistName, setNewPlaylistName] = useState("");
+  const [renameValue, setRenameValue] = useState(activePlaylist?.name ?? "");
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const playlistTracks = activePlaylist
+    ? albums.flatMap((album) =>
+        album.tracks.flatMap((track, trackIndex) =>
+          activePlaylist.trackIds.includes(getTrackId(album.id, trackIndex))
+            ? [{ albumId: album.id, track, trackIndex }]
+            : []
+        )
+      )
+    : [];
+
+  const handleCreate = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    try {
+      const playlist = createPlaylist(newPlaylistName);
+      setNewPlaylistName("");
+      setRenameValue(playlist.name);
+      setFormError(null);
+    } catch (error) {
+      setFormError(
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+  };
+
+  const handleRename = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!activePlaylist) {
+      return;
+    }
+
+    try {
+      renamePlaylist(activePlaylist.id, renameValue);
+      setFormError(null);
+    } catch (error) {
+      setFormError(
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+  };
+
+  const handlePlaylistChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const nextPlaylistId = event.target.value;
+    const selectedPlaylist = playlists.find(
+      (playlist) => playlist.id === nextPlaylistId
+    );
+
+    try {
+      selectPlaylist(nextPlaylistId);
+      setRenameValue(selectedPlaylist?.name ?? "");
+      setFormError(null);
+    } catch (error) {
+      setFormError(
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+  };
+
   return (
     <div className="page">
       <h1>Your playlists</h1>
       <p>Your favorite music in one place.</p>
+
+      {storageError && <p role="alert">{storageError}</p>}
+      {formError && <p role="alert">{formError}</p>}
+
+      <form className="playlist-form" onSubmit={handleCreate}>
+        <input
+          className="search-input"
+          type="text"
+          aria-label="New playlist name"
+          placeholder="New playlist name"
+          value={newPlaylistName}
+          onChange={(event) => setNewPlaylistName(event.target.value)}
+        />
+        <button
+          className="playlist-action-button"
+          type="submit"
+          disabled={!newPlaylistName.trim()}
+        >
+          Create playlist
+        </button>
+      </form>
+
+      {playlists.length === 0 ? (
+        <p className="section">
+          Create a playlist to start adding tracks from Search, Artists, or
+          Albums.
+        </p>
+      ) : (
+        <>
+          <label className="playlist-label" htmlFor="active-playlist">
+            Active playlist
+          </label>
+          <select
+            id="active-playlist"
+            className="search-input playlist-select"
+            value={activePlaylistId}
+            onChange={handlePlaylistChange}
+          >
+            {playlists.map((playlist) => (
+              <option key={playlist.id} value={playlist.id}>
+                {playlist.name}
+              </option>
+            ))}
+          </select>
+
+          <form className="playlist-form" onSubmit={handleRename}>
+            <input
+              className="search-input"
+              type="text"
+              aria-label="Rename active playlist"
+              placeholder="Playlist name"
+              value={renameValue}
+              onChange={(event) => setRenameValue(event.target.value)}
+            />
+            <button
+              className="playlist-action-button"
+              type="submit"
+              disabled={!activePlaylist || !renameValue.trim()}
+            >
+              Rename playlist
+            </button>
+          </form>
+
+          <section>
+            <h2 className="details-title">
+              {activePlaylist?.name} · {playlistTracks.length}{" "}
+              {playlistTracks.length === 1 ? "track" : "tracks"}
+            </h2>
+            {playlistTracks.length === 0 ? (
+              <p>
+                No tracks yet. Add tracks from Search, Artists, or Albums.
+              </p>
+            ) : (
+              <div className="track-list">
+                {playlistTracks.map(({ albumId, track, trackIndex }) => (
+                  <TrackRow
+                    key={getTrackId(albumId, trackIndex)}
+                    albumId={albumId}
+                    trackIndex={trackIndex}
+                    marker="♫"
+                    title={track.title}
+                    duration={track.duration}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }
