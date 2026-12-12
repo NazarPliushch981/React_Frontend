@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import TrackRow from "../components/TrackRow";
 import { artists, albums } from "../data/music";
 
 function ArtistDetails() {
@@ -42,14 +43,14 @@ function ArtistDetails() {
       <div className="track-list">
         {artistAlbums.flatMap((album) =>
           album.tracks.map((track, index) => (
-            <div
-              className="track-row"
+            <TrackRow
               key={`${album.id}-${index}`}
-            >
-              <span>♫</span>
-              <span>{track.title}</span>
-              <span>{track.duration}</span>
-            </div>
+              albumId={album.id}
+              trackIndex={index}
+              marker="♫"
+              title={track.title}
+              duration={track.duration}
+            />
           ))
         )}
       </div>

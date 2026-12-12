@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import TrackRow from "../components/TrackRow";
 import { albums, artists } from "../data/music";
 
 function Search() {
@@ -24,13 +25,13 @@ function Search() {
   const matchingTracks = searchTerm
     ? albums.flatMap((album) => {
         const artist = artists.find((item) => item.id === album.artistId);
-        return album.tracks
-          .filter((track) =>
-            `${track.title} ${album.title} ${artist?.name ?? ""}`
-              .toLowerCase()
-              .includes(searchTerm)
-          )
-          .map((track, index) => ({ album, track, index }));
+        return album.tracks.flatMap((track, trackIndex) =>
+          `${track.title} ${album.title} ${artist?.name ?? ""}`
+            .toLowerCase()
+            .includes(searchTerm)
+            ? [{ album, track, trackIndex }]
+            : []
+        );
       })
     : [];
 
@@ -112,15 +113,15 @@ function Search() {
         <section>
           <h2 className="details-title">Tracks</h2>
           <div className="track-list">
-            {matchingTracks.map(({ album, track, index }) => (
-              <div
-                className="track-row"
-                key={`${album.id}-${track.title}-${index}`}
-              >
-                <span>♫</span>
-                <span>{track.title}</span>
-                <span>{track.duration}</span>
-              </div>
+            {matchingTracks.map(({ album, track, trackIndex }) => (
+              <TrackRow
+                key={`${album.id}-${track.title}-${trackIndex}`}
+                albumId={album.id}
+                trackIndex={trackIndex}
+                marker="♫"
+                title={track.title}
+                duration={track.duration}
+              />
             ))}
           </div>
         </section>

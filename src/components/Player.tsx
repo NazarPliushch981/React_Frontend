@@ -1,22 +1,54 @@
+import { usePlayer } from "../context/PlayerContext";
+
 function Player() {
+  const {
+    currentTrack,
+    isPlaying,
+    previousTrack,
+    togglePlayback,
+    nextTrack,
+  } = usePlayer();
+
   return (
     <footer className="player">
       <div className="track-info">
         <div className="track-cover">♫</div>
 
         <div>
-          <p>No track selected</p>
-          <small>Select a song</small>
+          <p>{currentTrack?.title ?? "No track selected"}</p>
+          <small>
+            {currentTrack
+              ? `${currentTrack.artistName} · ${currentTrack.albumTitle}`
+              : "Select a song"}
+          </small>
         </div>
       </div>
 
       <div className="player-center">
         <div className="player-buttons">
-          <button disabled>⏮</button>
-          <button className="play-button" disabled>
-            ▶
+          <button
+            aria-label="Previous track"
+            disabled={!currentTrack}
+            onClick={previousTrack}
+          >
+            ⏮
           </button>
-          <button disabled>⏭</button>
+          <button
+            className="play-button"
+            aria-label={isPlaying ? "Pause demo playback" : "Play demo playback"}
+            title="Demo controls do not play audio"
+            disabled={!currentTrack}
+            onClick={togglePlayback}
+          >
+            {isPlaying ? "⏸" : "▶"}
+          </button>
+          <button
+            aria-label="Next track"
+            disabled={!currentTrack}
+            onClick={nextTrack}
+          >
+            ⏭
+          </button>
         </div>
 
         <div className="progress">

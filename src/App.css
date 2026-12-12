@@ -231,6 +231,14 @@
   border-radius: 5px;
 }
 
+.track-row-button {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
 .track-row:hover {
   background-color: #292930;
 }
