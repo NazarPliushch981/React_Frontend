@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { usePlayer } from "../context/PlayerContext";
 
 function Player() {
@@ -8,6 +9,8 @@ function Player() {
     togglePlayback,
     nextTrack,
   } = usePlayer();
+  // пока аудио не подключено, громкость сохраняется только для интерфейса
+  const [volume, setVolume] = useState(50);
 
   return (
     <footer className="player">
@@ -59,8 +62,15 @@ function Player() {
       </div>
 
       <div className="volume">
-        <span>🔊</span>
-        <input type="range" defaultValue={50} disabled />
+        <span>{volume === 0 ? "🔇" : "🔊"}</span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={volume}
+          aria-label="Volume"
+          onChange={(event) => setVolume(event.currentTarget.valueAsNumber)}
+        />
       </div>
     </footer>
   );
