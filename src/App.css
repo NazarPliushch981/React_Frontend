@@ -514,3 +514,136 @@
 input[type="range"] {
   accent-color: #b49aff;
 }
+
+/* Home page cards */
+
+.artist-card {
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.artist-card:hover {
+  transform: translateY(-5px);
+  background-color: #303038;
+}
+
+.artist-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: #640b7f;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 20px;
+}
+
+.home-album-card {
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.home-album-card:hover {
+  transform: translateY(-5px);
+  background-color: #303038;
+}
+
+.home-stats {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+/* Home page buttons */
+
+.refresh-button,
+.home-section-header .show-all-link {
+  display: inline-block;
+  background-color: #640b7f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+
+.refresh-button:hover,
+.home-section-header .show-all-link:hover {
+  background-color: #7d03be;
+  color: white;
+  text-decoration: none;
+}
+
+.refresh-button:active,
+.show-all-link:active {
+  transform: scale(0.95);
+}
+
+/* Section headers */
+
+.home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.home-section-header h2 {
+  margin-bottom: 0;
+}
+
+
+
+/* Music for your mood */
+
+.mood-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.mood-button {
+  width: 100px;
+  height: 100px;
+  border: 1px solid #494052;
+  border-radius: 50%;
+  background-color: #292631;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.mood-icon {
+  font-size: 36px;
+  color: #b49aff;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+}
+
+.mood-button:hover {
+  background-color: #503875;
+  transform: translateY(-4px);
+}
+
+.mood-button.active-mood {
+  background-color: #640b7f;
+  border-color: #b49aff;
+}
+
+.mood-button:active {
+  transform: scale(0.95);
+}
