@@ -11,6 +11,8 @@ function Sidebar() {
         <NavLink to="/playlists">♫ Playlists</NavLink>
         <NavLink to="/artists">♙ Artists</NavLink>
         <NavLink to="/albums">▣ Albums</NavLink>
+        <NavLink to="/login">Вхід</NavLink>
+        <NavLink to="/register">Реєстрація</NavLink>
       </nav>
     </aside>
   );
