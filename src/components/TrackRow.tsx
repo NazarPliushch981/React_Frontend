@@ -16,7 +16,7 @@ function TrackRow({
   title,
   duration,
 }: TrackRowProps) {
-  const { playTrack } = usePlayer();
+  const { playTrack, addToQueue } = usePlayer();
   const { activePlaylist, toggleTrack } = usePlaylists();
   const trackId = getTrackId(albumId, trackIndex);
   const isAdded = activePlaylist?.trackIds.includes(trackId) ?? false;
@@ -33,6 +33,15 @@ function TrackRow({
         <span>{marker}</span>
         <span>{title}</span>
         <span>{duration}</span>
+      </button>
+      <button
+        type="button"
+        className="track-queue-button"
+        aria-label={`Add ${title} to playback queue`}
+        title="Add to playback queue"
+        onClick={() => addToQueue(albumId, trackIndex)}
+      >
+        Queue
       </button>
       <button
         type="button"

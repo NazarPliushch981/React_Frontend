@@ -224,7 +224,7 @@
 /* раскладка строки оставляет место для кнопки плейлиста */
 .track-row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 80px auto;
+  grid-template-columns: 40px minmax(0, 1fr) 80px auto auto;
   align-items: center;
   gap: 15px;
   padding: 15px;
@@ -252,6 +252,15 @@
   border-radius: 6px;
   background-color: #292930;
   color: #c4b5fd;
+  font-size: 14px;
+}
+
+.track-queue-button {
+  padding: 7px 10px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background-color: #292930;
+  color: #b49aff;
   font-size: 14px;
 }
 
@@ -308,6 +317,7 @@
 /* Music player */
 
 .player {
+  position: relative;
   height: 90px;
   flex-shrink: 0;
   background-color: #19191f;
@@ -351,7 +361,7 @@
 .player-buttons {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .player-buttons button {
@@ -367,6 +377,116 @@
   border-radius: 50%;
   width: 40px;
   height: 40px;
+}
+
+.player-buttons .player-mode-button {
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  border-radius: 7px;
+  color: #a7a7b1;
+  font-size: 16px;
+}
+
+.player-buttons .player-mode-button:hover,
+.player-buttons .player-mode-button.is-active {
+  background-color: #34303e;
+  color: #c4b5fd;
+}
+
+.queue-popover {
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(420px, 65vh);
+  overflow: hidden;
+  border: 1px solid #393943;
+  border-radius: 12px;
+  background: #19191f;
+  box-shadow: 0 16px 48px #00000070;
+}
+
+.queue-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #303038;
+}
+
+.queue-popover-header h2 {
+  font-size: 16px;
+}
+
+.queue-popover-header button {
+  border: 0;
+  background: none;
+  color: #b3b3b3;
+  font-size: 22px;
+}
+
+.queue-list {
+  max-height: calc(min(420px, 65vh) - 52px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+
+.queue-track {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: white;
+  text-align: left;
+}
+
+.queue-track:hover,
+.queue-track.is-current {
+  background: #292930;
+}
+
+.queue-track.is-current .queue-track-number,
+.queue-track.is-current strong {
+  color: #c4b5fd;
+}
+
+.queue-track-number,
+.queue-track-duration {
+  color: #92929e;
+  font-size: 12px;
+}
+
+.queue-track-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.queue-track-info strong,
+.queue-track-info small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-track-info strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.queue-track-info small {
+  color: #92929e;
+  font-size: 11px;
 }
 
 .progress {
