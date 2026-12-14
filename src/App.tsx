@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Player from "./components/Player";
@@ -10,10 +10,17 @@ import Artists from "./pages/Artists";
 import Albums from "./pages/Albums";
 import ArtistDetails from "./pages/ArtistDetails";
 import AlbumDetails from "./pages/AlbumDetails";
+import AuthPage from "./pages/AuthPage";
 
 import "./App.css";
 
 function App() {
+  const { pathname } = useLocation();
+
+  if (pathname === "/login" || pathname === "/register") {
+    return <AuthPage mode={pathname === "/login" ? "login" : "register"} />;
+  }
+
   return (
     <div className="app">
       <div className="layout">
