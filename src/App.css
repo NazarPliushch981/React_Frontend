@@ -314,6 +314,75 @@
   font-weight: bold;
 }
 
+.playlist-library {
+  margin-top: 36px;
+}
+
+.playlist-track-search {
+  display: block;
+  margin: 0 0 16px;
+  border-radius: 9px;
+}
+
+.playlist-library-list {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playlist-library-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #303038;
+}
+
+.playlist-library-track {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.playlist-library-track strong,
+.playlist-library-track small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-library-track strong {
+  font-size: 14px;
+}
+
+.playlist-library-track small,
+.playlist-library-empty {
+  color: #b3b3b3;
+  font-size: 13px;
+}
+
+.playlist-add-button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid #51466a;
+  border-radius: 7px;
+  background: #292930;
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+.playlist-add-button:hover {
+  background: #34284a;
+}
+
+.playlist-add-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 /* Music player */
 
 .player {
