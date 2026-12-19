@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { artists } from "../data/music";
+import { artists, artistImages } from "../data/music";
 
 function Artists() {
   return (
@@ -18,7 +18,10 @@ function Artists() {
               className="artist-cover"
               style={{ backgroundColor: artist.color }}
             >
-              {artist.name.charAt(0)}
+              <img
+                src={artistImages[artist.id]}
+                alt={artist.name}
+              />
             </div>
 
             <h3>{artist.name}</h3>

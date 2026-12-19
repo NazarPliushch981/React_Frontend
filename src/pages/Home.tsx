@@ -1,202 +1,196 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { albums, artists } from "../data/music";
+
+import {
+  albums,
+  artists,
+  albumImages,
+  artistImages,
+} from "../data/music";
+
+type Mood = {
+  name: string;
+  icon: string;
+  albums: number[];
+};
+
+const moods = [
+  { name: "Happy", icon: "☼", albums: [2, 4] },
+  { name: "Sad", icon: "☂", albums: [1, 3] },
+  { name: "Love", icon: "♡", albums: [1, 2] },
+  { name: "Energy", icon: "ϟ", albums: [2, 4] },
+  { name: "Chill", icon: "☾", albums: [2, 3] },
+];
 
 function Home() {
-  const newAlbums = [...albums].sort((a, b) => b.year - a.year).slice(0, 3);
+  const newAlbums = [...albums]
+    .sort((a, b) => b.year - a.year)
+    .slice(0, 4);
 
-  const [recommendedAlbums, setRecommendedAlbums] = useState(
-    albums.slice(1, 4),
-  );
+  const [recommendedAlbums, setRecommendedAlbums] =
+    useState(albums.slice(0, 3));
 
-  const [selectedMood, setSelectedMood] = useState("All");
+  const [selectedMood, setSelectedMood] = useState("");
 
-  const moods = [
-    { name: "Happy", icon: "☼" },
-    { name: "Sad", icon: "☂" },
-    { name: "Love", icon: "♡" },
-    { name: "Energy", icon: "ϟ" },
-    { name: "Chill", icon: "☾" },
-  ];
-  function selectMood(mood: string) {
-    setSelectedMood(mood);
+  function selectMood(mood: Mood) {
+    setSelectedMood(mood.name);
 
-    let titles: string[] = [];
-
-    if (mood === "Happy") {
-      titles = ["Future Nostalgia", "Starboy"];
-    } else if (mood === "Sad") {
-      titles = ["After Hours", "Happier Than Ever"];
-    } else if (mood === "Love") {
-      titles = ["After Hours", "Happier Than Ever"];
-    } else if (mood === "Energy") {
-      titles = ["Starboy", "Future Nostalgia"];
-    } else if (mood === "Chill") {
-      titles = ["Happier Than Ever", "Starboy"];
-    }
-
-    const filteredAlbums = albums.filter((album) =>
-      titles.includes(album.title),
+    setRecommendedAlbums(
+      albums.filter((album) => mood.albums.includes(album.id))
     );
-
-    setRecommendedAlbums(filteredAlbums);
   }
 
   function refreshRecommendations() {
-    setSelectedMood("All");
+    setSelectedMood("");
 
-    const shuffledAlbums = [...albums];
+    const shuffled = [...albums];
 
-    for (let i = shuffledAlbums.length - 1; i > 0; i--) {
+    for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-
-      const temp = shuffledAlbums[i];
-      shuffledAlbums[i] = shuffledAlbums[j];
-      shuffledAlbums[j] = temp;
+      const temp = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = temp;
     }
 
-    setRecommendedAlbums(shuffledAlbums.slice(0, 3));
+    setRecommendedAlbums(shuffled.slice(0, 3));
+  }
+
+  function renderAlbum(album: (typeof albums)[number]) {
+    const artist = artists.find(
+      (artist) => artist.id === album.artistId
+    );
+
+    return (
+      <Link
+        key={album.id}
+        to={`/albums/${album.id}`}
+        className="home-album"
+      >
+        <div
+          className="home-cover"
+          style={{ backgroundColor: album.color }}
+        >
+          {albumImages[album.id] && (
+            <img
+              src={albumImages[album.id]}
+              alt={album.title}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          )}
+        </div>
+
+        <h3>{album.title}</h3>
+        <p>{artist?.name}</p>
+        <p>{album.year}</p>
+      </Link>
+    );
   }
 
   return (
-    <div className="page">
-      <div className="welcome">
-        <h1>Welcome to NextSpoteeq</h1>
-        <p>Discover new albums and your favorite music.</p>
-
-        <p className="home-stats">
-          {albums.length} albums · {artists.length} artists
-        </p>
+    <div className="page home-page">
+      <div className="home-banner">
+        <div>
+          <p>Discover music</p>
+          <h1>Find your next favorite album</h1>
+          <Link to="/albums" className="home-banner-link">
+            Explore albums
+          </Link>
+        </div>
       </div>
 
-      <section className="section">
+      <section className="home-section">
         <h2>Music for your mood</h2>
 
-        <div className="mood-list">
+        <div className="home-moods">
           {moods.map((mood) => (
             <button
               key={mood.name}
-              onClick={() => selectMood(mood.name)}
+              onClick={() => selectMood(mood)}
+              aria-pressed={selectedMood === mood.name}
               className={
                 selectedMood === mood.name
-                  ? "mood-button active-mood"
-                  : "mood-button"
+                  ? "home-mood selected"
+                  : "home-mood"
               }
             >
-              <span className="mood-icon">{mood.icon}</span>
-
+              <span className="home-mood-icon">
+                {mood.icon}
+              </span>
               <span>{mood.name}</span>
             </button>
           ))}
         </div>
       </section>
 
-      <section className="section">
-        <div className="home-section-header">
-          <h2>New albums</h2>
-
-          <Link to="/albums" className="show-all-link">
-            Show all albums
-          </Link>
-        </div>
-
-        <div className="music-grid">
-          {newAlbums.map((album) => (
-            <Link
-              key={album.id}
-              to={`/albums/${album.id}`}
-              className="music-card home-album-card"
-            >
-              <div
-                className="album-cover"
-                style={{ backgroundColor: album.color }}
-              >
-                ♫
-              </div>
-
-              <h3>{album.title}</h3>
-
-              <p>
-                {artists.find((artist) => artist.id === album.artistId)?.name}
-              </p>
-
-              <p>{album.year}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="home-section-header">
+      <section className="home-section">
+        <div className="home-heading">
           <h2>Recommended for you</h2>
 
-          <button onClick={refreshRecommendations} className="refresh-button">
+          <button onClick={refreshRecommendations}>
             Refresh
           </button>
         </div>
 
-        {selectedMood !== "All" && <p>Selected mood: {selectedMood}</p>}
+        {selectedMood && (
+          <p className="home-selected-mood">
+            Mood: {selectedMood}
+          </p>
+        )}
 
-        <div className="music-grid">
-          {recommendedAlbums.map((album) => (
-            <Link
-              key={album.id}
-              to={`/albums/${album.id}`}
-              className="music-card home-album-card"
-            >
-              <div
-                className="album-cover"
-                style={{ backgroundColor: album.color }}
-              >
-                ♫
-              </div>
-
-              <h3>{album.title}</h3>
-
-              <p>
-                {artists.find((artist) => artist.id === album.artistId)?.name}
-              </p>
-
-              <p>{album.year}</p>
-            </Link>
-          ))}
+        <div className="home-albums">
+          {recommendedAlbums.map(renderAlbum)}
         </div>
       </section>
 
-      <section className="section">
-        <div className="home-section-header">
-          <h2>Popular artists</h2>
+      <section className="home-section">
+        <div className="home-heading">
+          <h2>New releases</h2>
 
-          <Link to="/artists" className="show-all-link">
-            Show all artists
-          </Link>
+          <Link to="/albums">Show all &gt;</Link>
         </div>
 
-        <div className="music-grid">
-          {artists.slice(0, 3).map((artist, index) => {
-            const albumCount = albums.filter(
-              (album) => album.artistId === artist.id,
-            ).length;
+        <div className="home-albums">
+          {newAlbums.map(renderAlbum)}
+        </div>
+      </section>
 
-            const colors = ["#85404b", "#39785b", "#65528c"];
+      <section className="home-section">
+        <div className="home-heading">
+          <h2>Popular artists</h2>
 
-            return (
-              <div key={artist.id} className="music-card artist-card">
-                <div
-                  className="artist-avatar"
-                  style={{ backgroundColor: colors[index] }}
-                >
-                  {artist.name.charAt(0)}
-                </div>
+          <Link to="/artists">Show all &gt;</Link>
+        </div>
 
-                <h3>{artist.name}</h3>
+        <div className="home-artists">
+          {artists.map((artist) => (
+            <Link
+              key={artist.id}
+              to={`/artists/${artist.id}`}
+              className="home-artist"
+            >
+              <div
+                className="home-artist-photo"
+                style={{ backgroundColor: artist.color }}
+              >
+                {artist.name.charAt(0)}
 
-                <p>
-                  {albumCount} {albumCount === 1 ? "album" : "albums"}
-                </p>
+                {artistImages[artist.id] && (
+                  <img
+                    src={artistImages[artist.id]}
+                    alt={artist.name}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
               </div>
-            );
-          })}
+
+              <h3>{artist.name}</h3>
+              <p>{artist.genre}</p>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

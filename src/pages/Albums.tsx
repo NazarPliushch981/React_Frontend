@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { albums, artists } from "../data/music";
+import { albums, artists, albumImages } from "../data/music";
 
 function Albums() {
   return (
@@ -14,12 +14,15 @@ function Albums() {
             to={`/albums/${album.id}`}
             className="music-card"
           >
-            <div
-              className="album-cover"
-              style={{ backgroundColor: album.color }}
-            >
-              ♫
-            </div>
+          <div
+            className="album-cover"
+            style={{ backgroundColor: album.color }}
+          >
+            <img
+              src={albumImages[album.id]}
+              alt={album.title}
+            />
+          </div>
 
             <h3>{album.title}</h3>
 

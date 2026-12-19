@@ -3,13 +3,13 @@ export const artists = [
     id: 1,
     name: "The Weeknd",
     genre: "R&B / Pop",
-    color: "#633044",
+    color: "#4524bd",
   },
   {
     id: 2,
     name: "Billie Eilish",
     genre: "Alternative Pop",
-    color: "#365c54",
+    color: "#0f5243",
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ export const albums = [
     artistId: 1,
     title: "After Hours",
     year: 2020,
-    color: "#8d303e",
+    color: "#b83347",
     tracks: [
       { title: "Blinding Lights", duration: "3:20" },
       { title: "Save Your Tears", duration: "3:35" },
@@ -67,3 +67,16 @@ export const albums = [
     ],
   },
 ];
+
+export const albumImages: Record<number, string> = {
+  1: "/images/after-hours.jpg",
+  2: "/images/starboy.jpg",
+  3: "/images/happier-than-ever.jpg",
+  4: "/images/future-nostalgia.jpg",
+};
+
+export const artistImages: Record<number, string> = {
+  1: "/images/weeknd.jpg",
+  2: "/images/billie.jpg",
+  3: "/images/dua-lipa.jpg",
+};

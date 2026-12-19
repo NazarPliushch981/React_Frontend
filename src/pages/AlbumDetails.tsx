@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import TrackRow from "../components/TrackRow";
-import { albums, artists } from "../data/music";
+import { albums, artists, albumImages } from "../data/music";
 
 function AlbumDetails() {
   const { id } = useParams();
@@ -29,7 +29,10 @@ function AlbumDetails() {
         style={{ backgroundColor: album.color }}
       >
         <div className="album-cover details-cover">
-          ♫
+          <img
+            src={albumImages[album.id]}
+            alt={album.title}
+          />
         </div>
 
         <div>

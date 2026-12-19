@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import TrackRow from "../components/TrackRow";
-import { artists, albums } from "../data/music";
+import { artists, albums, artistImages, albumImages } from "../data/music";
 
 function ArtistDetails() {
   const { id } = useParams();
@@ -21,16 +21,16 @@ function ArtistDetails() {
   return (
     <div className="page">
       <Link to="/artists" className="back-link">
-        ← Back to artists
+         Back to artists
       </Link>
+      <div className="details-banner">
 
-      <div
-        className="details-banner"
-        style={{ backgroundColor: artist.color }}
-      >
-        <div className="artist-cover details-cover">
-          {artist.name.charAt(0)}
-        </div>
+      <div className="artist-cover details-cover">
+        <img
+          src={artistImages[artist.id]}
+          alt={artist.name}
+        />
+      </div>
 
         <div>
           <p>Artist</p>
